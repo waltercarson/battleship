@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Battleship Royale</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="module" src="./import.js" defer></script>
+</head>
+<body>
+
+  <div class="mainContainer">
+
+    <div class="header">
+      <h1>Battleship Royale</h1>
+    </div>
+
+    <p id="status-msg" class="status">Loading...</p>
+
+    <!-- Ship tray + rotate button -->
+    <div class="ship-tray">
+      <div class="ship" draggable="true" data-length="4">Battleship (4)</div>
+      <div class="ship" draggable="true" data-length="3">Cruiser (3)</div>
+      <div class="ship" draggable="true" data-length="2">Destroyer (2)</div>
+      <button id="rotate-btn">Rotate: Horizontal</button>
+    </div>
+
+    <!-- Boards -->
+    <div class="boards">
+      <div class="board-wrap">
+        <h2>Your Board</h2>
+        <div class="container"></div>
+      </div>
+      <div class="board-wrap">
+        <h2>Enemy Board</h2>
+        <div class="container2"></div>
+      </div>
+    </div>
+
+    <div class="nav">
+      <button id="restart-btn" style="display:none;">Restart</button>
+    </div>
+
+  </div>
+
+</body>
+</html>

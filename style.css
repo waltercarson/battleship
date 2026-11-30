@@ -1,0 +1,197 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #0a1628;
+    color: #e0eaff;
+    min-height: 100vh;
+  }
+  
+  /* ─── HEADER ─────────────────────────────────────────────────── */
+  
+  .header {
+    text-align: center;
+    padding: 24px;
+  }
+  
+  h1 {
+    font-size: 2.2rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #7ecfff;
+  }
+  
+  h2 {
+    text-align: center;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #7ecfff;
+    margin-bottom: 10px;
+  }
+  
+  /* ─── STATUS MESSAGE ─────────────────────────────────────────── */
+  
+  .status {
+    text-align: center;
+    font-size: 1rem;
+    min-height: 28px;
+    margin-bottom: 16px;
+    color: #a8d8ff;
+  }
+  
+  /* ─── SHIP TRAY ──────────────────────────────────────────────── */
+  
+  .ship-tray {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+    padding: 0 16px;
+  }
+  
+  .ship {
+    background: #1a3a5c;
+    border: 2px solid #7ecfff;
+    border-radius: 6px;
+    padding: 10px 18px;
+    cursor: grab;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    transition: background 0.2s, transform 0.1s;
+    user-select: none;
+  }
+  
+  .ship:hover {
+    background: #234f7a;
+    transform: scale(1.05);
+  }
+  
+  .ship.dragging {
+    opacity: 0.5;
+  }
+  
+  /* ─── BOARDS ─────────────────────────────────────────────────── */
+  
+  .boards {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+    padding: 0 16px;
+  }
+  
+  .board-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .container,
+  .container2 {
+    display: grid;
+    grid-template: repeat(10, 1fr) / repeat(10, 1fr);
+    width: min(380px, 90vw);
+    aspect-ratio: 1;
+    border: 2px solid #2a5080;
+    background-color: #0d2137;
+  }
+  
+  /* Enemy board is dimmed until attack phase */
+  .container2 {
+    opacity: 0.4;
+    pointer-events: none;
+    transition: opacity 0.4s;
+  }
+  
+  .container2.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+  
+  /* ─── CELLS ──────────────────────────────────────────────────── */
+  
+  .cell {
+    border: 1px solid #1a3a5c;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  
+  .cell:hover {
+    background-color: #1e4a70;
+  }
+  
+  /* Player board — placed ship */
+  .cell.ship-placed {
+    background-color: #2a6496;
+    border-color: #4a90c8;
+  }
+  
+  /* Hit */
+  .cell.hit {
+    background-color: #c0392b;
+    border-color: #e74c3c;
+    cursor: default;
+  }
+  
+  /* Miss */
+  .cell.miss {
+    background-color: #1a3a5c;
+    border-color: #2a5080;
+    cursor: default;
+  }
+  
+  .cell.miss::after {
+    content: '·';
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    color: #4a90c8;
+    font-size: 1.4rem;
+  }
+  
+  /* ─── BUTTONS ────────────────────────────────────────────────── */
+  
+  button {
+    background: #1a3a5c;
+    color: #7ecfff;
+    border: 2px solid #7ecfff;
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  
+  button:hover {
+    background: #234f7a;
+  }
+  
+  /* ─── NAV ────────────────────────────────────────────────────── */
+  
+  .nav {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+    padding-bottom: 40px;
+  }
+  
+  #restart-btn {
+    font-size: 1rem;
+    padding: 12px 32px;
+    border-color: #e74c3c;
+    color: #e74c3c;
+  }
+  
+  #restart-btn:hover {
+    background: #3a1a1a;
+  }
+  
